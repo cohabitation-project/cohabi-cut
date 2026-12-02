@@ -1,3 +1,4 @@
+import { BASE_PATH } from "@/cohabi/base-path";
 import { createCanvasSurface } from "./canvas-utils";
 import { effectsRegistry, resolveEffectPasses } from "@/effects";
 import { buildDefaultParamValues } from "@/params/registry";
@@ -5,7 +6,8 @@ import type { ParamValues } from "@/params";
 import { gpuRenderer } from "./gpu-renderer";
 
 const PREVIEW_SIZE = 160;
-const PREVIEW_IMAGE_PATH = "/effects/preview.jpg";
+// Under the base path, or the effect thumbnails come out blank (2026-12-02).
+const PREVIEW_IMAGE_PATH = `${BASE_PATH}/effects/preview.jpg`;
 
 class EffectPreviewService {
 	private testSourceCanvas: OffscreenCanvas | null = null;

@@ -1,9 +1,11 @@
+import { BASE_PATH } from "@/cohabi/base-path";
 import type { FontAtlas } from "@/fonts/types";
 import { SYSTEM_FONTS } from "@/fonts/system-fonts";
 
 const GOOGLE_FONTS_CSS = "https://fonts.googleapis.com/css2";
-const FONT_ATLAS_PATH = "/fonts/font-atlas.json";
-const FONT_CHUNK_PATH_PREFIX = "/fonts/font-chunk-";
+// Under the editor's base path (cohabi.org/cut-new/...): a bare /fonts/... reached the Commons and 404ed (2026-12-02).
+const FONT_ATLAS_PATH = `${BASE_PATH}/fonts/font-atlas.json`;
+const FONT_CHUNK_PATH_PREFIX = `${BASE_PATH}/fonts/font-chunk-`;
 
 const fullLoaded = new Set<string>();
 
