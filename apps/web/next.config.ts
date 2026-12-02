@@ -75,6 +75,10 @@ const nextConfig: NextConfig = {
 
 // A fresh install can hold two copies of Next's types (the app's and the workspace root's); they're the same
 // version, so this cast only tells TypeScript so (the CI build failed on it, 2026-11-24).
+// Both sides are cast through unknown: on some installs the mismatch shows up at withBotId's argument too
+// (bun CI, 2026-12-02), and the types really are the same version.
 export default withContentCollections(
-	withBotId(nextConfig) as Parameters<typeof withContentCollections>[0],
+	withBotId(
+		nextConfig as unknown as Parameters<typeof withBotId>[0],
+	) as unknown as Parameters<typeof withContentCollections>[0],
 );
