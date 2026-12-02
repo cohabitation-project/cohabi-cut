@@ -278,6 +278,27 @@ function ExportPopover({
 								</div>
 
 								<div className="flex flex-col gap-2 p-3 pt-0">
+									{activeProject.settings.canvasSize.width >
+										activeProject.settings.canvasSize.height && (
+										<div className="rounded-md border p-2 text-xs text-muted-foreground">
+											This video is wide. The Cohabi feed is phone-shaped, so it will
+											show as a strip.{" "}
+											<button
+												type="button"
+												className="font-medium text-foreground underline"
+												onClick={() =>
+													editor.project.updateSettings({
+														settings: {
+															canvasSize: { width: 1080, height: 1920 },
+															canvasSizeMode: "preset",
+														},
+													})
+												}
+											>
+												Make it phone-shaped (9:16)
+											</button>
+										</div>
+									)}
 									<Button
 										onClick={() => handleExport({ post: true })}
 										disabled={isPosting}
