@@ -19,6 +19,7 @@ import {
 	validateElementTrackCompatibility,
 } from "@/timeline/placement";
 import { roundMediaTime } from "@/wasm";
+import { fillUpdates, PHONE_FRAME } from "@/cohabi/fill-frame";
 
 type InsertElementPlacement =
 	| { mode: "explicit"; trackId: string }
@@ -65,6 +66,20 @@ export class InsertElementCommand extends Command {
 		const isFirstElement = totalElementsInTimeline === 0;
 
 		const newElement = this.buildElement({ element: this.element });
+		// Cohabi: the feed is phone-shaped. A picture dropped into a phone-shaped project fills the frame instead of
+		// sitting as a strip between black bars (Geoffrey, 2026-12-02). The member can still resize it afterwards.
+		if (newElement.type === "video" || newElement.type === "image") {
+			const asset = editor.media.getAssets().find((a: MediaAsset) => a.id === newElement.mediaId);
+			const frame = isFirstElement ? PHONE_FRAME : editor.project.getActive().settings.canvasSize;
+			if (asset?.width && asset?.height && frame.height > frame.width) {
+				const [up] = fillUpdates({
+					tracks: [{ id: "_", elements: [newElement] }],
+					assets: new Map([[asset.id, asset]]),
+					frame,
+				});
+				if (up) newElement.params = { ...newElement.params, ...up.patch.params };
+			}
+		}
 		const updateResult = this.applyPlacementResult({
 			tracks: this.savedState,
 			element: newElement,
@@ -88,14 +103,17 @@ export class InsertElementCommand extends Command {
 			);
 
 			if (asset?.width && asset?.height) {
-				const nextCanvasSize = { width: asset.width, height: asset.height };
+				// Cohabi: the first clip no longer resizes the project to its own shape: projects stay phone-shaped
+				// (9:16) for the feed, and the clip fills that frame (above). The clip's own size is still kept as
+				// originalCanvasSize, and Settings can change the shape.
+				const nextCanvasSize = PHONE_FRAME;
 				const shouldSetOriginalCanvasSize =
 					!activeProject?.settings.originalCanvasSize;
 				editor.project.updateSettings({
 					settings: {
 						canvasSize: nextCanvasSize,
 						...(shouldSetOriginalCanvasSize
-							? { originalCanvasSize: nextCanvasSize }
+							? { originalCanvasSize: { width: asset.width, height: asset.height } }
 							: {}),
 					},
 					pushHistory: false,

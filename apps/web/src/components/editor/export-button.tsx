@@ -21,6 +21,7 @@ import {
 } from "@/export";
 import { Check, Copy, Download, RotateCcw, Send } from "lucide-react";
 import { composeUrl, postExport } from "@/cohabi/api";
+import { fillUpdates, PHONE_FRAME } from "@/cohabi/fill-frame";
 import { toast } from "sonner";
 import {
 	EXPORT_FORMAT_VALUES,
@@ -286,14 +287,21 @@ function ExportPopover({
 											<button
 												type="button"
 												className="font-medium text-foreground underline"
-												onClick={() =>
+												onClick={() => {
 													editor.project.updateSettings({
-														settings: {
-															canvasSize: { width: 1080, height: 1920 },
-															canvasSizeMode: "preset",
-														},
-													})
-												}
+														settings: { canvasSize: PHONE_FRAME, canvasSizeMode: "preset" },
+													});
+													// Fill the new frame, so a wide clip isn't a small strip between two black bars.
+													const scene = editor.scenes.getActiveSceneOrNull();
+													if (!scene) return;
+													editor.timeline.updateElements({
+														updates: fillUpdates({
+															tracks: [scene.tracks.main, ...scene.tracks.overlay],
+															assets: new Map(editor.media.getAssets().map((a) => [a.id, a])),
+															frame: PHONE_FRAME,
+														}),
+													});
+												}}
 											>
 												Make it phone-shaped (9:16)
 											</button>
