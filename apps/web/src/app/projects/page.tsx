@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent, MouseEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { feedVideoId } from "@/cohabi/open-from-feed";
 import { toast } from "sonner";
 import type { EditorCore } from "@/core";
 import { MigrationDialog } from "@/project/components/migration-dialog";
@@ -96,6 +97,20 @@ export default function ProjectsPage() {
 	const projectsToDisplay = useEditor((e) =>
 		e.project.getFilteredAndSortedProjects({ searchQuery, sortOption }),
 	);
+
+	// Edit in Cohabi Cut, from the feed: ?video=<id> makes a new project at once and opens it with that video.
+	const router = useRouter();
+	const fromFeed = useRef(false);
+	useEffect(() => {
+		if (fromFeed.current || !isInitialized) return;
+		const id = feedVideoId(window.location.search);
+		if (!id) return;
+		fromFeed.current = true;
+		void editor.project
+			.createNewProject({ name: "From the feed" })
+			.then((projectId) => router.replace(`/editor/${projectId}?video=${encodeURIComponent(id)}`))
+			.catch(() => toast.error("Couldn't start a project for your video."));
+	}, [editor, isInitialized, router]);
 
 	useEffect(() => {
 		if (!editor.project.getIsInitialized()) {
