@@ -55,9 +55,9 @@ jobs:
 
       # wasm-opt (binaryen) fails on the macOS runner with "Fatal: error in parsing input" (seen 2026-11-25 and
       # 2026-12-02, with no Rust change). This step only proves the Rust compiles: the app ships the published
-      # opencut-wasm package. So macOS skips the optimiser; Linux and Windows still run it.
+      # opencut-wasm package. So macOS builds the dev profile (no wasm-opt; this wasm-pack has no --no-opt); Linux and Windows still optimise.
       - name: Build WASM
-        run: wasm-pack build rust/wasm --target bundler --out-dir pkg ${{ runner.os == 'macOS' && '--no-opt' || '' }}
+        run: wasm-pack build rust/wasm --target bundler --out-dir pkg ${{ runner.os == 'macOS' && '--dev' || '' }}
 
       - name: Install Bun
         uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76
