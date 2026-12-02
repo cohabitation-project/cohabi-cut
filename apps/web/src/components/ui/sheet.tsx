@@ -74,7 +74,10 @@ const SheetContent = React.forwardRef<
 	SheetContentProps
 >(({ side = "right", className, children, ...props }, ref) => (
 	<SheetPortal>
-		<SheetOverlay />
+		{/* Clicking anywhere outside the panel closes it (Geoffrey, 2026-12-02: you shouldn't have to find the X). */}
+		<SheetPrimitive.Close asChild>
+			<SheetOverlay aria-hidden="true" />
+		</SheetPrimitive.Close>
 		<SheetPrimitive.Content
 			ref={ref}
 			className={cn(sheetVariants({ side }), className)}

@@ -314,3 +314,12 @@
 @media (max-width: 540px) {
   .cohabi-studio-wordmark { display: none; }
 }
+
+/* Cohabi (Geoffrey, 2026-12-02): the lime brand colour is a fill colour. As TEXT on the light cream panels it was
+   unreadable (about 1.5:1), e.g. the selected scene. In the light theme, primary-coloured text uses a deep olive from
+   the same hue instead (about 7:1 on cream). Fills, borders and the dark theme keep the lime. */
+:root:not(.dark) .text-primary,
+:root:not(.dark) .\!text-primary,
+:root:not(.dark) .text-primary\! {
+  color: hsl(78, 55%, 24%) !important;
+}
