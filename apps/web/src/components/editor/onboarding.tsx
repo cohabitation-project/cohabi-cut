@@ -57,7 +57,7 @@ export function Onboarding() {
 							<Title title={getStepTitle()} />
 							<Description description="There's still a ton of things to do to make this editor amazing." />
 							<Description description="A lot of features are still missing. We're working hard to build them out!" />
-							<Description description="If you're curious, check out our roadmap [here](https://opencut.app/roadmap)" />
+							<Description description="Made for the Cohabi feed: projects start phone-shaped, and Post to Cohabi puts your video on the feed." />
 						</div>
 						<NextButton onClick={handleNext}>Next</NextButton>
 					</div>
@@ -68,7 +68,7 @@ export function Onboarding() {
 						<div className="space-y-3">
 							<Title title={getStepTitle()} />
 							<Description
-								description={`Join our [Discord](${SOCIAL_LINKS.discord}), chat with cool people and share feedback to help make OpenCut the best editor ever.`}
+								description={`Questions or ideas? Talk with us in the [Cut room on Cohabi](${SOCIAL_LINKS.room}). Cohabi Cut is built on the open-source OpenCut editor.`}
 							/>
 						</div>
 						<NextButton onClick={handleClose}>Finish</NextButton>
